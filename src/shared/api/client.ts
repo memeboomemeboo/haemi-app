@@ -2,21 +2,10 @@
  * 공통 API 클라이언트
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ApiError, NetworkError, UnauthorizedError } from './errors';
 import { getOrCreateDeviceId } from '@/shared/lib/deviceId';
+import { getSecureItem, setSecureItem } from '@/shared/lib/secureStorage';
 import type { UserRole } from '@/shared/types';
-
-// 프로덕션 빌드에서만 SecureStore import
-let SecureStore: any = null;
-if (!__DEV__) {
-  try {
-    // eslint-disable-next-line global-require
-    SecureStore = require('expo-secure-store');
-  } catch (error) {
-    console.warn('SecureStore not available');
-  }
-}
 
 const API_BASE_URL = `${process.env.EXPO_PUBLIC_API_URL}/api/v1`;
 const AUTH_TOKEN_KEY = 'haemi_auth_token';
@@ -27,9 +16,6 @@ if (!process.env.EXPO_PUBLIC_API_URL) {
   console.warn('⚠️ EXPO_PUBLIC_API_URL not set');
 }
 
-// 프로덕션에서만 SecureStore 사용 (존재 여부 확인)
-const useSecureStorage = !__DEV__ && Boolean(SecureStore);
-
 let cachedToken: string | null = null;
 let isRefreshingToken = false;
 let refreshTokenPromise: Promise<string | null> | null = null;
@@ -39,75 +25,33 @@ export const setOnUnauthorizedCallback = (callback: (() => void) | null) => {
   onUnauthorizedCallback = callback;
 };
 
-const setTokenStorage = async (key: string, value: string | null) => {
-  if (useSecureStorage) {
-    try {
-      if (value) {
-        await SecureStore.setItemAsync(key, value);
-      } else {
-        await SecureStore.deleteItemAsync(key);
-      }
-    } catch (error) {
-      console.warn(`Failed to store ${key} in SecureStore:`, error);
-    }
-  } else {
-    try {
-      if (value) {
-        await AsyncStorage.setItem(key, value);
-      } else {
-        await AsyncStorage.removeItem(key);
-      }
-    } catch (error) {
-      console.warn(`Failed to store ${key} in AsyncStorage:`, error);
-    }
-  }
-};
-
-const getTokenStorage = async (key: string): Promise<string | null> => {
-  if (useSecureStorage) {
-    try {
-      return await SecureStore.getItemAsync(key);
-    } catch (error) {
-      console.warn(`Failed to retrieve ${key} from SecureStore:`, error);
-      return null;
-    }
-  } else {
-    try {
-      return await AsyncStorage.getItem(key);
-    } catch (error) {
-      console.warn(`Failed to retrieve ${key} from AsyncStorage:`, error);
-      return null;
-    }
-  }
-};
-
 export const setAuthToken = async (token: string | null) => {
   cachedToken = token;
-  await setTokenStorage(AUTH_TOKEN_KEY, token);
+  await setSecureItem(AUTH_TOKEN_KEY, token);
 };
 
 export const getAuthToken = async (): Promise<string | null> => {
   if (cachedToken) return cachedToken;
 
-  const token = await getTokenStorage(AUTH_TOKEN_KEY);
+  const token = await getSecureItem(AUTH_TOKEN_KEY);
   if (token) cachedToken = token;
   return token;
 };
 
 export const setRefreshToken = async (token: string | null) => {
-  await setTokenStorage(REFRESH_TOKEN_KEY, token);
+  await setSecureItem(REFRESH_TOKEN_KEY, token);
 };
 
 export const getRefreshToken = async (): Promise<string | null> => {
-  return getTokenStorage(REFRESH_TOKEN_KEY);
+  return getSecureItem(REFRESH_TOKEN_KEY);
 };
 
 export const setAuthRole = async (role: UserRole | null): Promise<void> => {
-  await setTokenStorage(AUTH_ROLE_KEY, role);
+  await setSecureItem(AUTH_ROLE_KEY, role);
 };
 
 export const getAuthRole = async (): Promise<UserRole | null> => {
-  const role = await getTokenStorage(AUTH_ROLE_KEY);
+  const role = await getSecureItem(AUTH_ROLE_KEY);
   return role === 'ELDER' || role === 'FAMILY' || role === 'INSTITUTION_ADMIN' ? role : null;
 };
 
@@ -248,7 +192,14 @@ export async function fetchApi<T>(
 
   const makeRequest = async (): Promise<Response> => {
     const headers = await getHeaders(skipAuth);
-    const mergedHeaders = { ...headers, ...(customHeaders as HeadersInit) };
+    const mergedHeaders: Record<string, string> = {
+      ...(headers as Record<string, string>),
+      ...(customHeaders as Record<string, string>),
+    };
+    // multipart는 boundary가 필요하므로 Content-Type을 런타임이 정하게 둔다
+    if (fetchOptions.body instanceof FormData) {
+      delete mergedHeaders['Content-Type'];
+    }
     return withTimeout(
       fetch(url, {
         ...fetchOptions,

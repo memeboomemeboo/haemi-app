@@ -6,39 +6,20 @@ import type {
   FamilyMemoryPost,
   GetFamilyMemoryFeedParams,
 } from '@/shared/types/family-memories';
-import { getAuthToken } from './client';
+import { fetchApi } from './client';
+import { ApiError } from './errors';
 
-// 기본 API URL (환경변수)
-const HAEMI_API_BASE_URL = `${process.env.EXPO_PUBLIC_API_URL}/api/v1`;
+// 사진 여러 장 업로드는 기본 타임아웃(30초)보다 오래 걸릴 수 있다
+const UPLOAD_TIMEOUT_MS = 120000;
 
-if (!process.env.EXPO_PUBLIC_API_URL) {
-  console.warn('⚠️ EXPO_PUBLIC_API_URL not set');
-}
+async function request<T>(path: string, options?: Parameters<typeof fetchApi>[1]): Promise<T> {
+  const body = await fetchApi<FamilyMemoryApiResponse<T> | null>(path, options);
 
-class HaemiApiError extends Error {
-  status: number;
-
-  constructor(status: number, message: string) {
-    super(message);
-    this.name = 'HaemiApiError';
-    this.status = status;
-  }
-}
-
-async function readResponse<T>(response: Response): Promise<T> {
-  const text = await response.text();
-  const body = text ? (JSON.parse(text) as FamilyMemoryApiResponse<T>) : undefined;
-
-  if (!response.ok || body?.success === false) {
-    throw new HaemiApiError(response.status, body?.message || '요청 처리 중 오류가 발생했습니다.');
+  if (body?.success === false) {
+    throw new ApiError(200, body.message || '요청 처리 중 오류가 발생했습니다.');
   }
 
-  return (body?.data ?? (body as T)) as T;
-}
-
-async function getAuthHeaders(): Promise<Record<string, string>> {
-  const token = await getAuthToken();
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  return (body?.data ?? body) as T;
 }
 
 export async function getFamilyMemoryFeed({
@@ -55,11 +36,7 @@ export async function getFamilyMemoryFeed({
     size: String(size),
   });
 
-  const response = await fetch(`${HAEMI_API_BASE_URL}/albums/${albumId}/feed?${searchParams}`, {
-    headers: await getAuthHeaders(),
-  });
-
-  return readResponse<FamilyMemoryFeed>(response);
+  return request<FamilyMemoryFeed>(`/albums/${albumId}/feed?${searchParams}`);
 }
 
 export async function createFamilyMemoryPost({ albumId, data, photos = [] }: CreateFamilyMemoryPostParams) {
@@ -74,13 +51,11 @@ export async function createFamilyMemoryPost({ albumId, data, photos = [] }: Cre
     } as unknown as Blob);
   });
 
-  const response = await fetch(`${HAEMI_API_BASE_URL}/albums/${albumId}/posts`, {
+  return request<FamilyMemoryPost>(`/albums/${albumId}/posts`, {
     method: 'POST',
-    headers: await getAuthHeaders(),
     body: formData,
+    timeout: UPLOAD_TIMEOUT_MS,
   });
-
-  return readResponse<FamilyMemoryPost>(response);
 }
 
 export async function updateFamilyMemoryPost(
@@ -88,36 +63,19 @@ export async function updateFamilyMemoryPost(
   postId: string,
   data: Partial<CreateFamilyMemoryPostRequest>
 ) {
-  const response = await fetch(`${HAEMI_API_BASE_URL}/albums/${albumId}/posts/${postId}`, {
+  return request<FamilyMemoryPost>(`/albums/${albumId}/posts/${postId}`, {
     method: 'PATCH',
-    headers: {
-      ...(await getAuthHeaders()),
-      'Content-Type': 'application/json',
-    },
     body: JSON.stringify(data),
   });
-
-  return readResponse<FamilyMemoryPost>(response);
 }
 
 export async function deleteFamilyMemoryPost(albumId: string, postId: string) {
-  const response = await fetch(`${HAEMI_API_BASE_URL}/albums/${albumId}/posts/${postId}`, {
-    method: 'DELETE',
-    headers: await getAuthHeaders(),
-  });
-
-  return readResponse<void>(response);
+  return request<void>(`/albums/${albumId}/posts/${postId}`, { method: 'DELETE' });
 }
 
 export async function toggleFamilyMemoryLike(albumId: string, postId: string, memberId: string) {
   const searchParams = new URLSearchParams({ memberId });
-  const response = await fetch(
-    `${HAEMI_API_BASE_URL}/albums/${albumId}/posts/${postId}/like?${searchParams}`,
-    {
-      method: 'POST',
-      headers: await getAuthHeaders(),
-    }
-  );
-
-  return readResponse<FamilyMemoryPost>(response);
+  return request<FamilyMemoryPost>(`/albums/${albumId}/posts/${postId}/like?${searchParams}`, {
+    method: 'POST',
+  });
 }
