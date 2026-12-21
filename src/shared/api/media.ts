@@ -10,8 +10,7 @@ export type MediaType =
   | 'RESPONSE_VOICE'
   | 'RESPONSE_IMAGE'
   | 'ELDER_RESPONSE_VOICE'
-  | 'ELDER_RESPONSE_IMAGE'
-  | 'GUARDIAN_DAILY_CARE_VOICE';
+  | 'ELDER_RESPONSE_IMAGE';
 
 export interface RequestMediaUploadInput {
   mediaType: MediaType;

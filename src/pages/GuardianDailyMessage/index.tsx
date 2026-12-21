@@ -23,6 +23,8 @@ import { useAndroidBackHandler, useAsyncData, useTheme } from '@/shared/hooks';
 import { Arrow, Mic } from '@/shared/ui';
 
 const MEMO_MAX_LENGTH = 200;
+// 서버의 음성 길이 상한. 넘으면 업로드 요청이 거절된다.
+const VOICE_MAX_SECONDS = 60;
 
 type CareMode = 'voice' | 'text';
 
@@ -122,15 +124,25 @@ export default function GuardianDailyMessageScreen() {
     setIsRecording(true);
   };
 
-  const stopRecording = async () => {
+  const finishRecording = useCallback(async (seconds: number) => {
     await audioRecorder.stop();
     await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
     setIsRecording(false);
     setRecordingStartedAt(null);
     setHasRecorded(true);
     setRecordedUri(audioRecorder.uri);
-    setRecordedDuration(elapsedSeconds);
-  };
+    setRecordedDuration(seconds);
+  }, [audioRecorder]);
+
+  const stopRecording = () => finishRecording(elapsedSeconds);
+
+  useEffect(() => {
+    if (!isRecording) return undefined;
+    const timeoutId = setTimeout(() => {
+      void finishRecording(VOICE_MAX_SECONDS);
+    }, VOICE_MAX_SECONDS * 1000);
+    return () => clearTimeout(timeoutId);
+  }, [isRecording, finishRecording]);
 
   const handleMicPress = () => {
     if (isRecording) {
@@ -158,15 +170,17 @@ export default function GuardianDailyMessageScreen() {
       if (mode === 'text') {
         await guardianDailyCareService.sendText(selectedElderId, memo.trim());
       } else if (recordedUri) {
+        const durationSeconds = Math.min(VOICE_MAX_SECONDS, Math.max(1, Math.ceil(recordedDuration)));
         const { mediaRefId } = await uploadMediaFile({
           uri: recordedUri,
-          mediaType: 'GUARDIAN_DAILY_CARE_VOICE',
+          mediaType: 'GREETING_VOICE',
           filename: `daily-care-${Date.now()}.m4a`,
-          contentType: 'audio/m4a',
+          contentType: 'audio/mp4',
+          durationSeconds,
         });
         await guardianDailyCareService.sendVoice(selectedElderId, {
           mediaRefId,
-          durationSeconds: Math.round(recordedDuration),
+          durationSeconds,
         });
       }
       Alert.alert('보냈어요', '하루 한마디를 전달했어요.', [
