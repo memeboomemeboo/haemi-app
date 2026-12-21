@@ -64,7 +64,11 @@ const refreshAuthToken = async (): Promise<string | null> => {
   refreshTokenPromise = (async () => {
     try {
       const refreshToken = await getRefreshToken();
-      if (!refreshToken) return null;
+      if (!refreshToken) {
+        await setAuthToken(null);
+        onUnauthorizedCallback?.();
+        return null;
+      }
 
       const url = `${API_BASE_URL}/auth/refresh`;
       const response = await fetch(url, {
@@ -77,14 +81,14 @@ const refreshAuthToken = async (): Promise<string | null> => {
       });
 
       if (!response.ok) {
+        // 토큰이 거절된 경우만 세션을 끝낸다. 서버 오류는 저장된 토큰을 유지하고 다음 요청에서 다시 시도한다.
         if (response.status === 401) {
           await setAuthToken(null);
           await setRefreshToken(null);
-          if (onUnauthorizedCallback) {
-            onUnauthorizedCallback();
-          }
+          onUnauthorizedCallback?.();
+          return null;
         }
-        return null;
+        throw new ApiError(response.status, `HTTP ${response.status}`);
       }
 
       const data = await response.json();
@@ -104,12 +108,9 @@ const refreshAuthToken = async (): Promise<string | null> => {
       if (__DEV__) {
         console.warn('Token refresh failed:', error);
       }
-      await setAuthToken(null);
-      await setRefreshToken(null);
-      if (onUnauthorizedCallback) {
-        onUnauthorizedCallback();
-      }
-      return null;
+      if (error instanceof ApiError) throw error;
+      // 연결이 끊긴 것만으로는 로그아웃하지 않는다
+      throw new NetworkError(error instanceof Error ? error.message : 'Token refresh failed');
     } finally {
       isRefreshingToken = false;
       refreshTokenPromise = null;
@@ -157,8 +158,7 @@ const handleResponse = async <T>(response: Response, retryRequest?: () => Promis
         return handleResponse<T>(retryResponse);
       }
 
-      await setAuthToken(null);
-      await setRefreshToken(null);
+      // 토큰 정리는 갱신이 거절됐을 때 refreshAuthToken이 이미 했다
       throw new UnauthorizedError();
     }
 
