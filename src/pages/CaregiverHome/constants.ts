@@ -41,8 +41,7 @@ export const CAREGIVER_HOME_MAX_WIDTH = 402;
 
 export const CAREGIVER_HOME_ROUTES = {
   dailyMessage: '/daily-message-guardian',
-  familyMemories: '/family-memories',
-  memoryRegister: '/memory-register',
+  memoryRegister: '/album-register',
 } as const satisfies Record<string, Href>;
 
 /** 화면에 고정으로 노출되는 문구 (동적 데이터는 훅에서 조합한다). */
