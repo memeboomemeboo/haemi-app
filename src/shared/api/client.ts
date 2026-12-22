@@ -82,7 +82,7 @@ const refreshAuthToken = async (): Promise<string | null> => {
 
       if (!response.ok) {
         // 토큰이 거절된 경우만 세션을 끝낸다. 서버 오류는 저장된 토큰을 유지하고 다음 요청에서 다시 시도한다.
-        if (response.status === 401) {
+        if ([400, 401, 403].includes(response.status)) {
           await setAuthToken(null);
           await setRefreshToken(null);
           onUnauthorizedCallback?.();
