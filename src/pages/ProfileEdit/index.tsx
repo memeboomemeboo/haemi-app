@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   authService,
   myPageService,
+  uploadMediaFile,
   type ElderCardResponse,
   type GuardianRole,
 } from '@/shared/api';
@@ -112,24 +113,14 @@ export default function ProfileEditScreen() {
     const filename = asset.fileName ?? `profile-${Date.now()}.${contentType.split('/')[1] ?? 'jpg'}`;
     setUploading(true);
     try {
-      const blob = await (await fetch(asset.uri)).blob();
-      const upload = await myPageService.requestProfileImageUpload({
-        originalFilename: filename,
+      const upload = await uploadMediaFile({
+        uri: asset.uri,
+        mediaType: 'PROFILE_IMAGE',
+        filename,
         contentType,
-        declaredSizeBytes: asset.fileSize ?? blob.size,
+        sizeBytes: asset.fileSize,
       });
-      if (!upload.duplicate) {
-        if (!upload.presignedUrl) throw new Error('Missing upload URL');
-        const putResponse = await fetch(upload.presignedUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': contentType },
-          body: blob,
-        });
-        if (!putResponse.ok) throw new Error('Upload failed');
-        setProfileImageUrl(await myPageService.confirmMediaUpload(upload.mediaRefId));
-      } else if (upload.servingUrl) {
-        setProfileImageUrl(upload.servingUrl);
-      }
+      if (upload.servingUrl) setProfileImageUrl(upload.servingUrl);
       setProfileImageMediaRefId(upload.mediaRefId);
     } catch {
       Alert.alert('사진 변경 실패', '사진을 업로드하지 못했어요. 잠시 후 다시 시도해주세요.');

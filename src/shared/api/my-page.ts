@@ -1,5 +1,4 @@
 import { del, get, patch, post } from './client';
-import { confirmMediaUpload, requestMediaUpload, type RequestMediaUploadResponse } from './media';
 import type { SwaggerApiResponse } from '@/shared/types';
 
 export type GuardianRole = 'GUARDIAN' | 'DAUGHTER' | 'SON' | 'GRANDDAUGHTER' | 'GRANDSON' | 'OTHER';
@@ -104,14 +103,4 @@ export const myPageService = {
   async unlinkElder(elderId: string): Promise<void> {
     await del<void>(`/guardian/elders/${elderId}/link`);
   },
-
-  async requestProfileImageUpload(data: {
-    originalFilename: string;
-    contentType: string;
-    declaredSizeBytes: number;
-  }): Promise<RequestMediaUploadResponse> {
-    return requestMediaUpload({ mediaType: 'PROFILE_IMAGE', ...data });
-  },
-
-  confirmMediaUpload,
 };
