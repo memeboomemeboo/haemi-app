@@ -9,7 +9,7 @@ interface RelationSelectScreenProps {
   onRelationSelect: (relation: Relation, phoneNumber: string) => void;
 }
 
-const RELATION_OPTIONS: Array<{ value: Relation; label: string }> = [
+const RELATION_OPTIONS: { value: Relation; label: string }[] = [
   { value: 'SON', label: '아들' },
   { value: 'DAUGHTER', label: '딸' },
   { value: 'OTHER', label: '기타' },
@@ -36,7 +36,7 @@ export default function RelationSelectScreen({ onRelationSelect }: RelationSelec
       setRelation(relation);
       setPhoneNumber(phoneNumber.trim());
       onRelationSelect(relation, phoneNumber.trim());
-    } catch (err) {
+    } catch {
       setError('오류가 발생했습니다. 다시 시도해주세요.');
     } finally {
       setIsLoading(false);

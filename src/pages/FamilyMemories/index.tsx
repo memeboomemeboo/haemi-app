@@ -230,7 +230,7 @@ function FeedScreen() {
       try {
         // TODO: groupId를 albumId로 사용 (실제로는 API에서 groupId로 albumId를 조회해야 함)
         await fetchFamilyMemoryItems(group.groupId);
-      } catch (error) {
+      } catch {
         Alert.alert('추억을 불러오지 못했어요', '잠시 후 다시 시도해주세요.');
       } finally {
         setIsLoadingFeed(false);
@@ -639,7 +639,7 @@ function FeedScreen() {
       setEditedPhotoById((current) => ({ ...current, [item.id]: editPhotoDraft }));
       setEditedVoiceById((current) => ({ ...current, [item.id]: nextVoiceDraft }));
       cancelEdit();
-    } catch (error) {
+    } catch {
       Alert.alert('수정 실패', '추억을 수정하지 못했어요. 다시 시도해주세요.');
     }
   };
@@ -649,7 +649,7 @@ function FeedScreen() {
     try {
       await removeFamilyMemoryItem(group.groupId, id);
       setRemovedMemoryIds((current) => ({ ...current, [id]: true }));
-    } catch (error) {
+    } catch {
       Alert.alert('삭제 실패', '추억을 삭제하지 못했어요. 다시 시도해주세요.');
     }
     setLikedById((current) => {

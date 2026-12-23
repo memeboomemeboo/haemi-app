@@ -1,7 +1,6 @@
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import {
-  Image,
   Modal,
   Pressable,
   StyleSheet,
@@ -10,11 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Alarm, Setting } from '@/shared/ui/Icon';
 import { authService } from '@/shared/api';
 import { useUserContext } from '@/shared/context/UserContext';
 
-const logoSource = require('../../../assets/images/haemi-logo-small.png');
 const ORANGE = '#fd6941';
 const TEXT = '#3c3e3f';
 const TEXT_ASSISTIVE = '#76787a';

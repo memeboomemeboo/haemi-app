@@ -5,7 +5,6 @@ import { useState, useCallback } from 'react';
 import { colors } from '@/shared/constants';
 import { groupService, getErrorMessage } from '@/shared/api';
 import { useAndroidBackHandler, useToast } from '@/shared/hooks';
-import { useUserContext } from '@/shared/context/UserContext';
 
 interface JoinErrorType {
   code: 'NOT_FOUND' | 'EXPIRED' | 'DISABLED' | 'INVALID' | null;
@@ -31,7 +30,6 @@ export default function GroupJoinScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { success: showSuccess } = useToast();
-  const { setGroup } = useUserContext();
   const [state, setState] = useState<GroupJoinState>({
     inviteCode: '',
     isLoading: false,
@@ -106,7 +104,7 @@ export default function GroupJoinScreen() {
         isLoading: false,
       }));
     }
-  }, [state.inviteCode, setGroup, showSuccess, router]);
+  }, [state.inviteCode, showSuccess, router]);
 
   const handleInputChange = useCallback((text: string) => {
     setState((prev) => ({

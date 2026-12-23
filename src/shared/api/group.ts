@@ -6,13 +6,12 @@ import { post, get } from './client';
 import type {
   CreateGroupRequest,
   CreateInvitationRequest,
-  AcceptInvitationRequest,
   CreateGroupResponse,
   CreateInvitationResponse,
   AcceptInvitationResponse,
   GetMeResponse,
+  ApiResponse,
 } from '@/shared/types';
-import type { ApiResponse } from '@/shared/types';
 
 export const groupService = {
   async createGroup(

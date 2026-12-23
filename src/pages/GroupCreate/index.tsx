@@ -18,7 +18,7 @@ interface GroupCreateState {
   notificationPreference: NotificationPreference;
 }
 
-const NOTIFICATION_PREFERENCES: Array<{ value: NotificationPreference; label: string }> = [
+const NOTIFICATION_PREFERENCES: { value: NotificationPreference; label: string }[] = [
   { value: 'ALL', label: '모든 알림' },
   { value: 'IMPORTANT', label: '중요 알림' },
 ];
@@ -117,7 +117,7 @@ export default function GroupCreateScreen() {
         isLoading: false,
       }));
     }
-  }, [state.groupName, state.relation, state.notificationPreference, phoneNumber, setGroup]);
+  }, [state.groupName, state.relation, state.notificationPreference, phoneNumber, setGroup, showSuccess]);
 
   const handleCopyCode = useCallback(() => {
     if (state.inviteCode) {

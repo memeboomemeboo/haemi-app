@@ -224,19 +224,6 @@ const resolveQuestionImage = (imageKey: string, authToken: string | null) => {
   return authToken ? { uri, headers: { Authorization: `Bearer ${authToken}` } } : { uri };
 };
 
-const formatParticipationTime = (seconds: number) => {
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
-  return minutes > 0 ? `${minutes}분 ${remainingSeconds}초` : `${remainingSeconds}초`;
-};
-
-const ResultItem = ({ label, value }: { label: string; value: string }) => (
-  <View style={styles.resultItem}>
-    <Text style={styles.resultValue}>{value}</Text>
-    <Text style={styles.resultLabel}>{label}</Text>
-  </View>
-);
-
 interface LanguageAnswerProps {
   disabled: boolean;
   textAnswer: string;
@@ -787,23 +774,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 15,
     backgroundColor: COLORS.primarySoft,
-  },
-  resultItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 4,
-  },
-  resultValue: {
-    color: COLORS.primary,
-    fontSize: 24,
-    fontWeight: '700',
-    lineHeight: 32,
-  },
-  resultLabel: {
-    color: COLORS.textAssistive,
-    fontSize: 17,
-    fontWeight: '500',
-    lineHeight: 23,
   },
   resultDivider: {
     width: 1,
