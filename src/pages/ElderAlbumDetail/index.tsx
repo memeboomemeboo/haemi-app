@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAndroidBackHandler, useTheme } from '@/shared/hooks';
 import { BackHeader, Profile } from '@/shared/ui';
-import { useElderAlbum } from '@/pages/ElderAlbum/model/useElderAlbum';
+import { useElderAlbum } from '@/entities/elder-memory';
 import { useElderAlbumDetail } from './model/useElderAlbumDetail';
 
 const sampleSource = require('../../../assets/images/album-sample.png');
