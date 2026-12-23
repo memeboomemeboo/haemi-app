@@ -66,6 +66,7 @@ import {
 } from './lib/voice';
 import { mapRegisteredMemory } from './lib/feed';
 import { styles } from './ui/styles';
+import { Avatar } from './ui/Avatar';
 
 export default function FamilyMemoriesScreen() {
   const router = useRouter();
@@ -1399,15 +1400,6 @@ function CommentActionMenu({
           </View>
         </View>
       </Modal>
-    </View>
-  );
-}
-
-function Avatar() {
-  return (
-    <View style={styles.avatar}>
-      <View style={styles.avatarHead} />
-      <View style={styles.avatarBody} />
     </View>
   );
 }
