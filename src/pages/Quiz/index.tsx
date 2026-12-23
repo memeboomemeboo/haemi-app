@@ -23,11 +23,12 @@ import { useUserContext } from '@/shared/context/UserContext';
 import { useAndroidBackHandler } from '@/shared/hooks';
 
 import { COLORS, QUIZ_COMPLETE_IMAGE, QUIZ_FEEDBACK_CORRECT_IMAGE } from './constants';
-import { type QuizAnswerValue, useQuiz } from './model/useQuiz';
+import { useQuiz } from './model/useQuiz';
 import { styles } from './ui/styles';
 import { resolveQuestionImage } from './lib/questionImage';
 import { PrimaryButton, RetryButton } from './ui/Buttons';
 import { ProgressBar } from './ui/ProgressBar';
+import { AnswerCard } from './ui/AnswerCard';
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -350,48 +351,6 @@ const LanguageAnswer = ({
           )}
         </View>
       )}
-    </View>
-  );
-};
-
-interface AnswerCardProps {
-  answer: QuizAnswerValue;
-  disabled: boolean;
-  isSelected: boolean;
-  onPress: () => void;
-}
-
-const AnswerCard = ({ answer, disabled, isSelected, onPress }: AnswerCardProps) => {
-  const isLongAnswer = answer.length > 2;
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${answer} 선택`}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.answerCard,
-        isSelected && styles.answerCardSelected,
-        pressed && !disabled && styles.pressed,
-      ]}
-    >
-      <AnswerBadge isSelected={isSelected} />
-      <Text
-        numberOfLines={isLongAnswer ? 2 : 1}
-        adjustsFontSizeToFit={isLongAnswer}
-        style={[styles.answerText, isLongAnswer && styles.answerTextLong]}
-      >
-        {answer}
-      </Text>
-    </Pressable>
-  );
-};
-
-const AnswerBadge = ({ isSelected }: { isSelected: boolean }) => {
-  return (
-    <View style={[styles.answerBadge, isSelected && styles.answerBadgeSelected]}>
-      {isSelected && <Text style={styles.answerBadgeCheck}>✓</Text>}
     </View>
   );
 };
