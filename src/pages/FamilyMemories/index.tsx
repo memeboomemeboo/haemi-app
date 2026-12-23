@@ -62,47 +62,12 @@ import {
   MemoryVoiceDraft,
   MemoryFeedItem,
 } from './model/types';
-
-function formatVoiceDuration(seconds: number) {
-  const totalSeconds = Math.max(0, Math.round(seconds));
-  const minutes = Math.floor(totalSeconds / 60);
-  const remainingSeconds = totalSeconds % 60;
-
-  return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-}
-
-const getVoiceSegmentsDuration = (segments: VoiceMemoSegment[]) => (
-  segments.reduce((total, segment) => total + segment.durationSeconds, 0)
-);
-
-const getVoiceSegmentOffset = (segments: VoiceMemoSegment[], segmentIndex: number) => (
-  segments
-    .slice(0, segmentIndex)
-    .reduce((total, segment) => total + segment.durationSeconds, 0)
-);
-
-const getPlayableVoiceSegments = ({
-  voiceSegments,
-  voiceUri,
-  voiceDurationSeconds,
-}: {
-  voiceSegments?: VoiceMemoSegment[];
-  voiceUri?: string | null;
-  voiceDurationSeconds: number;
-}) => {
-  if (voiceSegments && voiceSegments.length > 0) {
-    return voiceSegments;
-  }
-
-  if (!voiceUri) {
-    return [];
-  }
-
-  return [{
-    uri: voiceUri,
-    durationSeconds: Math.max(1, voiceDurationSeconds),
-  }];
-};
+import {
+  formatVoiceDuration,
+  getVoiceSegmentsDuration,
+  getVoiceSegmentOffset,
+  getPlayableVoiceSegments,
+} from './lib/voice';
 
 function formatRegisteredTime(createdAt: string) {
   const elapsedSeconds = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000));
