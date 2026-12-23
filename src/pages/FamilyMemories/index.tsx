@@ -1,5 +1,4 @@
 import {
-  RecordingPresets,
   requestRecordingPermissionsAsync,
   setAudioModeAsync,
   useAudioPlaylist,
@@ -45,20 +44,17 @@ import {
 import { HomeHeader } from '@/widgets/HomeHeader';
 import { useUserContext } from '@/shared/context/UserContext';
 import { useAndroidBackHandler } from '@/shared/hooks';
-import { colors } from '@/shared/constants';
-
-const ORANGE = colors.primary;
-const ORANGE_LIGHT = '#ffad9c';
-const TEXT = '#3c3e3f';
-const TEXT_MUTED = '#5a5c5d';
-const TEXT_ASSISTIVE = '#76787a';
-const LINE = '#dadbdc';
-const LINE_NORMAL = '#c1c2c3';
-const FILL = '#f7f7f7';
-const VOICE_RECORDING_OPTIONS = {
-  ...RecordingPresets.HIGH_QUALITY,
-  directory: 'document' as const,
-};
+import {
+  ORANGE,
+  ORANGE_LIGHT,
+  TEXT,
+  TEXT_MUTED,
+  TEXT_ASSISTIVE,
+  LINE,
+  LINE_NORMAL,
+  FILL,
+  VOICE_RECORDING_OPTIONS,
+} from './constants';
 
 function formatVoiceDuration(seconds: number) {
   const totalSeconds = Math.max(0, Math.round(seconds));
