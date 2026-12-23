@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { UserRole } from '@/entities/group';
+import type { UserRole } from '@/shared/types';
 
 interface UseUserRoleReturn {
   role: UserRole | null;
