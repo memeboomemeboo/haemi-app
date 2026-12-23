@@ -55,6 +55,13 @@ import {
   FILL,
   VOICE_RECORDING_OPTIONS,
 } from './constants';
+import {
+  MemoryComment,
+  MenuPosition,
+  MemoryPhotoDraft,
+  MemoryVoiceDraft,
+  MemoryFeedItem,
+} from './model/types';
 
 function formatVoiceDuration(seconds: number) {
   const totalSeconds = Math.max(0, Math.round(seconds));
@@ -95,48 +102,6 @@ const getPlayableVoiceSegments = ({
     uri: voiceUri,
     durationSeconds: Math.max(1, voiceDurationSeconds),
   }];
-};
-
-type MemoryComment = {
-  id: string;
-  authorName: string;
-  date: string;
-  body: string;
-};
-
-type MenuPosition = {
-  top: number;
-  left: number;
-};
-
-type MemoryPhotoDraft = {
-  hasPhoto: boolean;
-  photoUri: string | null;
-  photoUris: string[];
-};
-
-type MemoryVoiceDraft = {
-  hasVoiceMemo: boolean;
-  voiceDurationSeconds: number;
-  voiceUri: string | null;
-  voiceSegments: VoiceMemoSegment[];
-};
-
-type MemoryFeedItem = {
-  id: string;
-  authorName: string;
-  timeText: string;
-  body: string;
-  hasPhoto: boolean;
-  photoUri: string | null;
-  photoUris: string[];
-  hasVoiceMemo: boolean;
-  voiceDurationSeconds: number;
-  voiceUri: string | null;
-  voiceSegments: VoiceMemoSegment[];
-  liked: boolean;
-  comments: MemoryComment[];
-  likeCount: number;
 };
 
 function formatRegisteredTime(createdAt: string) {
