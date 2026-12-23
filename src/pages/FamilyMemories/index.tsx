@@ -64,6 +64,7 @@ import { mapRegisteredMemory } from './lib/feed';
 import { styles } from './ui/styles';
 import { Avatar } from './ui/Avatar';
 import { Reaction } from './ui/Reaction';
+import { PhotoGrid } from './ui/PhotoGrid';
 
 export default function FamilyMemoriesScreen() {
   const router = useRouter();
@@ -1286,25 +1287,6 @@ function EditVoiceMemo({
           </Pressable>
         )}
       </View>
-    </View>
-  );
-}
-
-function PhotoGrid({
-  sources,
-}: {
-  sources: { uri: string }[];
-}) {
-  return (
-    <View style={styles.photoGrid}>
-      {sources.map((source, index) => (
-        <Image
-          key={`${source.uri}-${index}`}
-          source={source}
-          style={styles.feedPhoto}
-          contentFit="cover"
-        />
-      ))}
     </View>
   );
 }
