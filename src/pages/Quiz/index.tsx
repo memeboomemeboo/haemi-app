@@ -25,6 +25,7 @@ import { useAndroidBackHandler } from '@/shared/hooks';
 import { COLORS, QUIZ_COMPLETE_IMAGE, QUIZ_FEEDBACK_CORRECT_IMAGE } from './constants';
 import { type QuizAnswerValue, useQuiz } from './model/useQuiz';
 import { styles } from './ui/styles';
+import { resolveQuestionImage } from './lib/questionImage';
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -204,25 +205,6 @@ export default function QuizScreen() {
     </View>
   );
 }
-
-const sampleQuestionImage = require('../../../assets/images/album-sample.png');
-const API_ROOT = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '') ?? '';
-
-const resolveQuestionImage = (imageKey: string, authToken: string | null) => {
-  if (/^https?:\/\//.test(imageKey) || imageKey.startsWith('file')) {
-    return { uri: imageKey };
-  }
-
-  if (!API_ROOT) {
-    return sampleQuestionImage;
-  }
-
-  const uri = imageKey.startsWith('/')
-    ? `${API_ROOT}${imageKey}`
-    : `${API_ROOT}/api/v1/media/${encodeURIComponent(imageKey)}`;
-
-  return authToken ? { uri, headers: { Authorization: `Bearer ${authToken}` } } : { uri };
-};
 
 interface LanguageAnswerProps {
   disabled: boolean;
