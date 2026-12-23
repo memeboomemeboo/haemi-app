@@ -26,6 +26,7 @@ import { COLORS, QUIZ_COMPLETE_IMAGE, QUIZ_FEEDBACK_CORRECT_IMAGE } from './cons
 import { type QuizAnswerValue, useQuiz } from './model/useQuiz';
 import { styles } from './ui/styles';
 import { resolveQuestionImage } from './lib/questionImage';
+import { PrimaryButton, RetryButton } from './ui/Buttons';
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -412,45 +413,5 @@ const AnswerBadge = ({ isSelected }: { isSelected: boolean }) => {
     <View style={[styles.answerBadge, isSelected && styles.answerBadgeSelected]}>
       {isSelected && <Text style={styles.answerBadgeCheck}>✓</Text>}
     </View>
-  );
-};
-
-interface PrimaryButtonProps {
-  disabled?: boolean;
-  label: string;
-  onPress: () => void;
-}
-
-const PrimaryButton = ({ disabled = false, label, onPress }: PrimaryButtonProps) => {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.primaryButton,
-        disabled && styles.primaryButtonDisabled,
-        pressed && !disabled && styles.primaryButtonPressed,
-      ]}
-    >
-      <Text style={styles.primaryButtonText}>{label}</Text>
-    </Pressable>
-  );
-};
-
-interface RetryButtonProps {
-  label: string;
-  onPress: () => void;
-}
-
-const RetryButton = ({ label, onPress }: RetryButtonProps) => {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [styles.retryButton, pressed && styles.primaryButtonPressed]}
-    >
-      <Text style={styles.retryButtonText}>{label}</Text>
-    </Pressable>
   );
 };
