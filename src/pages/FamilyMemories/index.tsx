@@ -30,10 +30,7 @@ import {
 import type { VoiceMemoSegment } from '@/entities/family-memory';
 import {
   BottomNavigation,
-  Comment,
   Fab,
-  HeartFilled,
-  HeartOutline,
   More,
   MoreVertical,
   Close,
@@ -47,7 +44,6 @@ import {
   ORANGE,
   ORANGE_LIGHT,
   TEXT_ASSISTIVE,
-  LINE,
   LINE_NORMAL,
   VOICE_RECORDING_OPTIONS,
 } from './constants';
@@ -67,6 +63,7 @@ import {
 import { mapRegisteredMemory } from './lib/feed';
 import { styles } from './ui/styles';
 import { Avatar } from './ui/Avatar';
+import { Reaction } from './ui/Reaction';
 
 export default function FamilyMemoriesScreen() {
   const router = useRouter();
@@ -1401,36 +1398,5 @@ function CommentActionMenu({
         </View>
       </Modal>
     </View>
-  );
-}
-
-function Reaction({
-  icon,
-  label,
-  count,
-  active = false,
-  onPress,
-}: {
-  icon: 'heart' | 'comment';
-  label: string;
-  count: number;
-  active?: boolean;
-  onPress: () => void;
-}) {
-  const color = icon === 'heart' && active ? '#f90606' : active ? ORANGE : LINE;
-  const IconComponent = icon === 'heart' ? (active ? HeartFilled : HeartOutline) : Comment;
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${label} ${active ? '끄기' : '켜기'}`}
-      hitSlop={8}
-      style={({ pressed }) => [styles.reaction, pressed && styles.pressed]}
-      onPress={onPress}
-    >
-      <IconComponent size={icon === 'heart' ? 24 : 23} color={color} />
-      <Text style={styles.reactionText}>{label}</Text>
-      <Text style={styles.reactionText}>{count}</Text>
-    </Pressable>
   );
 }
