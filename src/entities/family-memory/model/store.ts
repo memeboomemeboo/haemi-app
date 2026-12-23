@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import type { CreateFamilyMemoryItemParams, FamilyMemoryItem } from './types';
 import {

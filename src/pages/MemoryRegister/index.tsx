@@ -326,7 +326,7 @@ export default function MemoryRegisterScreen() {
         message: '가족 추억 페이지에서 등록한 추억을 확인할 수 있어요.',
         onConfirm: () => router.replace('/family-memories'),
       });
-    } catch (error) {
+    } catch {
       openRegisterDialog({
         title: '추억 등록에 실패했어요',
         message: '잠시 후 다시 시도해주세요.',
