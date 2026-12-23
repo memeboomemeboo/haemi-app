@@ -1,4 +1,4 @@
-import type { UserRole, Group } from '@/entities/group';
+import type { UserRole, Group } from '@/shared/types';
 
 /** 보호자가 돌보는 어르신 프로필 */
 export interface SeniorProfile {
