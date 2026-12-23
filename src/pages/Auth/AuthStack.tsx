@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import SignupScreen, { type GuardianSignupDraft } from './SignupScreen';
-import RoleSelectScreen from '@/pages/RoleSelect';
+import RoleSelectScreen from './RoleSelectScreen';
 import { ElderPinScreen, PinScreen, pinStorage } from '@/features/auth';
 import { authService, getErrorMessage } from '@/shared/api';
 import { useUserContext } from '@/shared/context/UserContext';
