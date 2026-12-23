@@ -42,7 +42,6 @@ import {
   MEMO_MIN_HEIGHT,
   MEMO_COUNTER_SPACE,
   MEMO_DEFAULT_LINES,
-  MEMO_CHARS_PER_LINE,
   MEMO_LINE_HEIGHT,
   MAX_PHOTO_COUNT,
   VOICE_RECORDING_OPTIONS,
@@ -58,25 +57,7 @@ import {
   WAVEFORM_BARS,
 } from './assets';
 import { VoiceMemoState, VoiceMenuPosition, RegisterDialogState } from './model/types';
-
-const formatDuration = (seconds: number) => {
-  const totalSeconds = Math.max(0, Math.floor(seconds));
-  const minutes = Math.floor(totalSeconds / 60);
-  const remainingSeconds = totalSeconds % 60;
-
-  return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-};
-
-const getMemoLineCount = (value: string) => {
-  if (value.length === 0) {
-    return 1;
-  }
-
-  return value.split('\n').reduce((lineCount, line) => {
-    const textLength = Array.from(line).length;
-    return lineCount + Math.max(1, Math.ceil(textLength / MEMO_CHARS_PER_LINE));
-  }, 0);
-};
+import { formatDuration, getMemoLineCount } from './lib/format';
 
 const getVoiceSegmentsDuration = (segments: VoiceMemoSegment[]) => (
   segments.reduce((total, segment) => total + segment.durationSeconds, 0)
