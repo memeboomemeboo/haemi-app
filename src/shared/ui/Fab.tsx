@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
 import { Plus } from './Icon';
+import { colors } from '@/shared/constants';
 
 interface FabProps {
   onPress?: () => void;
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#fd6941',
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000000',

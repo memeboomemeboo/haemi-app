@@ -1,5 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { AsyncDataState } from '@/shared/hooks/useAsyncData';
+import { colors } from '@/shared/constants';
 
 interface AsyncContainerProps<T> {
   state: AsyncDataState<T>;
@@ -25,7 +26,7 @@ export function AsyncContainer<T>({
   if (state.isLoading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color="#fd6941" />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text style={styles.loadingText}>{loadingMessage}</Text>
       </View>
     );
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
   retryButton: {
     paddingHorizontal: 24,
     paddingVertical: 12,
-    backgroundColor: '#fd6941',
+    backgroundColor: colors.primary,
     borderRadius: 8,
   },
   retryButtonText: {

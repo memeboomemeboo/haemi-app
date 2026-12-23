@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Pressable, Text, StyleSheet } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import { Home, Album, Report, Quiz, Setting } from './Icon';
+import { colors } from '@/shared/constants';
 
 export type NavigationTab = 'Home' | 'Album' | 'Report' | 'Quiz' | 'Setting';
 
@@ -36,7 +37,7 @@ const TAB_ROUTES: Record<NavigationTab, Href> = {
 
 const TABS: NavigationTab[] = ['Home', 'Album', 'Report', 'Setting'];
 
-const ACTIVE_COLOR = '#fd6941';
+const ACTIVE_COLOR = colors.primary;
 const INACTIVE_COLOR = '#dadbdc';
 
 export const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab, tabs = TABS }) => {
