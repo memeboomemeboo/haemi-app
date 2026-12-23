@@ -45,8 +45,9 @@ import {
 import { HomeHeader } from '@/widgets/HomeHeader';
 import { useUserContext } from '@/shared/context/UserContext';
 import { useAndroidBackHandler } from '@/shared/hooks';
+import { colors } from '@/shared/constants';
 
-const ORANGE = '#fd6941';
+const ORANGE = colors.primary;
 const ORANGE_LIGHT = '#ffad9c';
 const TEXT = '#3c3e3f';
 const TEXT_MUTED = '#5a5c5d';

@@ -11,8 +11,9 @@ import {
 
 import { authService } from '@/shared/api';
 import { useUserContext } from '@/shared/context/UserContext';
+import { colors } from '@/shared/constants';
 
-const ORANGE = '#fd6941';
+const ORANGE = colors.primary;
 const TEXT = '#3c3e3f';
 const TEXT_ASSISTIVE = '#76787a';
 const LINE_NORMAL = '#c1c2c3';

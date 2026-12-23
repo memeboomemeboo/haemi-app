@@ -30,7 +30,7 @@ import { Arrow, BottomNavigation, Close, Picture } from '@/shared/ui';
 import { HomeHeader } from '@/widgets/HomeHeader';
 import { useUserContext } from '@/shared/context/UserContext';
 
-const ORANGE = '#fd6941';
+const ORANGE = colors.primary;
 const ORANGE_SOFT = '#fed7cd';
 const TEXT = '#3c3e3f';
 const TEXT_MUTED = '#5a5c5d';

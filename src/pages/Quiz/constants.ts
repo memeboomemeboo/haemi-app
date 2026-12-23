@@ -1,5 +1,7 @@
+import { colors } from '@/shared/constants';
+
 export const COLORS = {
-  primary: '#fd6941',
+  primary: colors.primary,
   primarySoft: '#fff3f0',
   text: '#3c3e3f',
   textAssistive: '#76787a',

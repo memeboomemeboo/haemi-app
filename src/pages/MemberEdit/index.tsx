@@ -17,8 +17,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Arrow, BottomNavigation, Profile } from '@/shared/ui';
 import { authService } from '@/shared/api/auth';
 import { useUserContext } from '@/shared/context/UserContext';
+import { colors } from '@/shared/constants';
 
-const ORANGE = '#fd6941';
+const ORANGE = colors.primary;
 const ORANGE_SOFT = '#fed7cd';
 const TEXT = '#3c3e3f';
 const TEXT_ASSISTIVE = '#76787a';
