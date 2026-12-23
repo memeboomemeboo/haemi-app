@@ -34,7 +34,6 @@ import { useUserContext } from '@/shared/context/UserContext';
 import { useAndroidBackHandler } from '@/shared/hooks';
 import {
   ORANGE,
-  ORANGE_LIGHT,
   TEXT_ASSISTIVE,
   LINE_NORMAL,
   VOICE_RECORDING_OPTIONS,
@@ -54,6 +53,7 @@ import { PhotoGrid } from './ui/PhotoGrid';
 import { CommentActionMenu } from './ui/CommentActionMenu';
 import { VoiceMemoPlayer } from './ui/VoiceMemoPlayer';
 import { EditVoiceMemo } from './ui/EditVoiceMemo';
+import { EmptyMemoryState } from './ui/EmptyMemoryState';
 
 export default function FamilyMemoriesScreen() {
   const router = useRouter();
@@ -618,18 +618,6 @@ function FeedScreen() {
         ))
       )}
     </ScrollView>
-  );
-}
-
-function EmptyMemoryState() {
-  return (
-    <View style={styles.emptyState}>
-      <View style={styles.emptyIconBox}>
-        <Picture size={64} color={ORANGE_LIGHT} />
-      </View>
-      <Text style={styles.emptyTitle}>아직 등록된 사진이 없어요</Text>
-      <Text style={styles.emptyDescription}>어르신께 추억을 전달드려보세요!</Text>
-    </View>
   );
 }
 
