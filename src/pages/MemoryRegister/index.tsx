@@ -1,5 +1,4 @@
 import {
-  RecordingPresets,
   requestRecordingPermissionsAsync,
   setAudioModeAsync,
   useAudioPlaylist,
@@ -25,32 +24,29 @@ import { SvgXml } from 'react-native-svg';
 
 import { addFamilyMemoryItem } from '@/entities/family-memory';
 import type { VoiceMemoSegment } from '@/entities/family-memory';
-import { colors } from '@/shared/constants';
 import { Arrow, BottomNavigation, Close, Picture } from '@/shared/ui';
 import { HomeHeader } from '@/widgets/HomeHeader';
 import { useUserContext } from '@/shared/context/UserContext';
-
-const ORANGE = colors.primary;
-const ORANGE_SOFT = '#fed7cd';
-const TEXT = '#3c3e3f';
-const TEXT_MUTED = '#5a5c5d';
-const TEXT_ASSISTIVE = '#76787a';
-const TEXT_PLACEHOLDER = '#b8babc';
-const LINE_NORMAL = '#c1c2c3';
-const UPLOAD_ICON = '#dadbdc';
-const FILL = '#f7f7f7';
-const BUTTON_TEXT = colors.light.label.buttonText;
-const MEMO_MAX_LENGTH = 200;
-const MEMO_MIN_HEIGHT = 132;
-const MEMO_COUNTER_SPACE = 34;
-const MEMO_DEFAULT_LINES = 4;
-const MEMO_CHARS_PER_LINE = 22;
-const MEMO_LINE_HEIGHT = 23;
-const MAX_PHOTO_COUNT = 2;
-const VOICE_RECORDING_OPTIONS = {
-  ...RecordingPresets.HIGH_QUALITY,
-  directory: 'document' as const,
-};
+import {
+  ORANGE,
+  ORANGE_SOFT,
+  TEXT,
+  TEXT_MUTED,
+  TEXT_ASSISTIVE,
+  TEXT_PLACEHOLDER,
+  LINE_NORMAL,
+  UPLOAD_ICON,
+  FILL,
+  BUTTON_TEXT,
+  MEMO_MAX_LENGTH,
+  MEMO_MIN_HEIGHT,
+  MEMO_COUNTER_SPACE,
+  MEMO_DEFAULT_LINES,
+  MEMO_CHARS_PER_LINE,
+  MEMO_LINE_HEIGHT,
+  MAX_PHOTO_COUNT,
+  VOICE_RECORDING_OPTIONS,
+} from './constants';
 const MORE_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10ZM19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z" fill="#C1C2C3"/></svg>`;
 const RECORD_BUTTON_SVG = `<svg width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_f_507_2025)"><circle cx="18.5" cy="18.5" r="16.5" fill="#FD6941"/></g><defs><filter id="filter0_f_507_2025" x="0" y="0" width="37" height="37" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="1" result="effect1_foregroundBlur_507_2025"/></filter></defs></svg>`;
 const STOP_RECORD_SVG = `<svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="33" height="33" rx="16.5" fill="#FD6941"/><rect x="10" y="10" width="13" height="13" rx="3" fill="white"/></svg>`;
