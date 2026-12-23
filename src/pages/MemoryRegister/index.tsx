@@ -57,19 +57,7 @@ import {
   SOUND_START_SVG,
   WAVEFORM_BARS,
 } from './assets';
-
-type VoiceMemoState = 'idle' | 'recording' | 'recorded';
-type VoiceMenuPosition = {
-  top: number;
-  left: number;
-};
-
-type RegisterDialogState = {
-  visible: boolean;
-  title: string;
-  message?: string;
-  onConfirm?: () => void;
-};
+import { VoiceMemoState, VoiceMenuPosition, RegisterDialogState } from './model/types';
 
 const formatDuration = (seconds: number) => {
   const totalSeconds = Math.max(0, Math.floor(seconds));
